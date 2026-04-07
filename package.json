@@ -1,0 +1,51 @@
+{
+  "name": "error-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Autonomous production error fixer — fetches tickets, classifies with Claude, fixes code, opens PRs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AI-Batteries-Included/error-agent.git"
+  },
+  "homepage": "https://github.com/AI-Batteries-Included/error-agent",
+  "bugs": "https://github.com/AI-Batteries-Included/error-agent/issues",
+  "keywords": [
+    "claude",
+    "ai",
+    "automation",
+    "error-fixing",
+    "linear",
+    "github",
+    "devtools"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run src/**/*.test.ts",
+    "test:integration": "vitest run test/integration",
+    "test:e2e": "E2E=true vitest run test/e2e",
+    "start": "npx tsx bin/fix-errors.ts",
+    "tui": "npx tsx bin/tui.ts",
+    "docker:build": "docker build -t error-agent .",
+    "docker:run": "bash scripts/docker-run.sh"
+  },
+  "dependencies": {
+    "@linear/sdk": "^37.0.0",
+    "@octokit/rest": "^22.0.0",
+    "dotenv": "^16.5.0",
+    "ink": "^6.8.0",
+    "ink-link": "^5.0.0",
+    "ink-spinner": "^5.0.0",
+    "ink-text-input": "^6.0.0",
+    "react": "^19.2.4",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.14",
+    "ink-testing-library": "^4.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
